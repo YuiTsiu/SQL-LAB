@@ -1,0 +1,8 @@
+use company;
+SELECT last_name, first_name, position, department_id
+FROM employee
+WHERE department_id IN (SELECT department_id
+FROM department
+  WHERE city = 'Lviv')
+  AND position IN ('Seller', 'Consultant')
+ORDER BY department_id, last_name;
