@@ -1,0 +1,28 @@
+USE company;
+SELECT
+    c.customer_id AS 'Customer ID',
+    c.last_name AS 'Last name',
+    c.first_name AS 'First name',
+    COUNT(DISTINCT i.invoice_id) AS 'Purchases',
+    ROUND(SUM(o.quantity * p.price), 2) AS 'Total amount'
+FROM customer c
+JOIN invoice i using(customer_id)
+JOIN orders o using(invoice_id)
+JOIN product p using(product_id)
+GROUP BY
+    c.customer_id,
+    c.last_name,
+    c.first_name
+HAVING SUM(o.quantity * p.price) > 2 * ( 
+	SELECT AVG(t.total_amount)
+    FROM (  SELECT
+            i2.customer_id,
+            SUM(o2.quantity * p2.price) AS total_amount
+			FROM invoice i2
+			JOIN orders o2 using(invoice_id)
+			JOIN product p2 using (product_id)
+			WHERE i2.customer_id IS NOT NULL
+			GROUP BY i2.customer_id
+		) AS t
+)
+ORDER BY `Total amount` DESC;
