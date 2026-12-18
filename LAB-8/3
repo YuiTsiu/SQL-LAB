@@ -1,0 +1,52 @@
+USE company;
+
+SET SQL_SAFE_UPDATES = 0;
+
+START TRANSACTION;
+
+UPDATE orders
+SET quantity = 5
+WHERE invoice_id = 20261216120000 
+  AND product_id = (
+      SELECT product_id 
+      FROM product 
+      WHERE product_name = 'ASUS G15CF-WB7636');
+
+SELECT quantity 
+FROM orders 
+WHERE invoice_id = 20261216120000 
+  AND product_id = (
+      SELECT product_id 
+      FROM product 
+      WHERE product_name = 'ASUS G15CF-WB7636');
+
+UPDATE product
+SET price = ROUND(price * 0.9, 2)
+WHERE category = 'MOUSE';
+
+SELECT ROUND(AVG(price), 2) AS avg_mouse_price 
+FROM product 
+WHERE category = 'MOUSE';
+
+DELETE FROM orders 
+WHERE invoice_id = 20261216120000;
+
+DELETE FROM invoice 
+WHERE invoice_id = 20261216120000;
+
+SELECT 
+    (SELECT COUNT(*) FROM invoice 
+    WHERE invoice_id = 20261216120000) AS invoice_rows,
+
+    (SELECT COUNT(*) FROM orders 
+    WHERE invoice_id = 20261216120000) AS order_rows;
+
+ROLLBACK;
+
+SELECT 
+    (SELECT COUNT(*) FROM customer) AS customers,
+    (SELECT COUNT(*) FROM invoice) AS invoices,
+    (SELECT COUNT(*) FROM orders) AS orders,
+    (SELECT ROUND(AVG(price), 2) 
+    FROM product 
+    WHERE category = 'MOUSE') AS avg_mouse_price;
