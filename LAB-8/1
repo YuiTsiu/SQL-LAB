@@ -1,0 +1,9 @@
+Use company;
+INSERT INTO customer (first_name, last_name, gender, birth_date, phone_number, email, discount)
+VALUES 
+    ('Volodymyr', 'Ilnytskyi', 'M', '1990-05-14', 380671112233, 'VolodymyrIlnytskyi@mail.com', 5),
+    ('Roman', 'Petryk', 'M', '1987-11-02', 380502223344, 'RomanPetryk@mail.com', 5);
+
+SELECT * FROM customer 
+WHERE (first_name = 'Volodymyr' AND last_name = 'Ilnytskyi') 
+   OR (first_name = 'Roman' AND last_name = 'Petryk');
