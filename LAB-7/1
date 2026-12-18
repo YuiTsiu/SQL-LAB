@@ -1,0 +1,13 @@
+USE company;
+SELECT
+    LPAD(p.product_id, 4, '0') AS 'Product ID',
+    p.product_name AS 'Product name',
+    p.category AS 'Category',
+    p.amount AS 'Stock'
+FROM product p
+WHERE NOT EXISTS (
+    SELECT o.orders_id
+    FROM orders o
+    WHERE o.product_id = p.product_id
+)
+ORDER BY p.category, p.product_name;
