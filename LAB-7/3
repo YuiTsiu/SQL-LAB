@@ -1,0 +1,26 @@
+USE company;
+SELECT 
+    YEAR(i.transaction_moment)                AS 'Year',
+    LPAD(MONTH(i.transaction_moment), 2, '0') AS 'Month',
+    ROUND(SUM(o.quantity * p.price), 2)       AS 'Revenue'
+FROM invoice i
+JOIN orders o  USING(invoice_id)
+JOIN product p USING(product_id)
+GROUP BY 
+	YEAR(i.transaction_moment), 
+    LPAD(MONTH(i.transaction_moment), 2, '0')
+HAVING SUM(o.quantity * p.price) > (
+    SELECT AVG(m.monthly_rev)
+    FROM (
+        SELECT SUM(o2.quantity * p2.price) AS monthly_rev
+        FROM invoice i2
+        JOIN orders o2  USING(invoice_id)
+        JOIN product p2 USING(product_id)
+        GROUP BY 
+			YEAR(i2.transaction_moment),
+            MONTH(i2.transaction_moment)
+    ) AS m
+)
+ORDER BY 
+	YEAR(i.transaction_moment), 
+    LPAD(MONTH(i.transaction_moment), 2, '0');
