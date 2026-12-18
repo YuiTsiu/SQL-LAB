@@ -1,0 +1,10 @@
+SELECT
+first_name AS 'First name',
+last_name  AS 'Last name',
+position   AS 'Position',
+rate       AS 'Rate',
+(SELECT ROUND(AVG(rate), 2) FROM employee)          AS 'Average rate',
+ROUND(rate - (SELECT AVG(rate) FROM employee), 2)   AS 'Difference'
+FROM employee
+WHERE rate > (SELECT AVG(rate) FROM employee)
+ORDER BY rate DESC;
