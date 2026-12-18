@@ -1,0 +1,16 @@
+use company;
+SET SQL_SAFE_UPDATES = 0;
+ 
+UPDATE employee
+SET bonus = bonus * 1.2
+WHERE employee_id IN (SELECT employee_id
+                      FROM invoice
+                      GROUP BY employee_id
+                      HAVING COUNT(*) > 15);
+ 
+SELECT e.employee_id, e.last_name, e.bonus,
+       (SELECT COUNT(*) FROM invoice i
+        WHERE i.employee_id = e.employee_id) AS invoices
+FROM employee e
+WHERE e.employee_id IN (SELECT employee_id FROM invoice
+                        GROUP BY employee_id HAVING COUNT(*) > 15);
