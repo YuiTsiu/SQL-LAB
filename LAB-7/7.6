@@ -1,0 +1,16 @@
+SELECT s.employee_id, s.last_name, s.invoices, s.revenue
+FROM (SELECT e.employee_id, e.last_name,
+COUNT(DISTINCT i.invoice_id)        AS invoices,
+ROUND(SUM(o.quantity * p.price), 2) AS revenue
+      FROM employee e
+      JOIN invoice i ON i.employee_id = e.employee_id
+      JOIN orders  o ON o.invoice_id  = i.invoice_id
+      JOIN product p ON p.product_id  = o.product_id
+      GROUP BY e.employee_id, e.last_name) AS s
+WHERE s.revenue > (SELECT AVG(t.revenue)
+FROM (SELECT SUM(o.quantity * p.price) AS revenue
+       FROM invoice i
+       JOIN orders  o ON o.invoice_id = i.invoice_id
+       JOIN product p ON p.product_id = o.product_id
+       GROUP BY i.employee_id) AS t)
+ORDER BY s.revenue DESC;
