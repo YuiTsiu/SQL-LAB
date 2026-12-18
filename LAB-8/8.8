@@ -1,0 +1,13 @@
+USE company;
+DELETE FROM employee
+WHERE department_id IN (SELECT department_id FROM department
+                        WHERE department_name = 'Venus');
+-- ERROR 1451: менеджер 51 має підлеглих (employee_fk1)
+ 
+DELETE FROM employee WHERE manager_id = 51;          -- спершу підлеглі
+DELETE FROM employee
+WHERE department_id IN (SELECT department_id FROM department
+                        WHERE department_name = 'Venus');
+DELETE FROM department WHERE department_id = 7;
+ 
+ROLLBACK;   -- скасувати всі зміни 8.1–8.8
