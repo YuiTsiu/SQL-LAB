@@ -1,0 +1,14 @@
+use company;
+INSERT INTO employee
+    (employee_id, user_name, first_name, last_name, position,
+     employment_date, department_id, manager_id, rate, bonus)
+VALUES
+    (51, 'IrynaMelnyk', 'Iryna', 'Melnyk', 'Manager',
+     '2026-12-01', 7, 1, 7000, NULL),
+    (52, 'AnatoliySemeniv', 'Anatoliy', 'Semeniv', 'Seller',
+     '2026-12-01', 7, 51, 3500, 175);
+ 
+SELECT employee_id, last_name, position, employment_date,
+       department_id, manager_id, rate, bonus
+FROM employee
+WHERE department_id = 7;
