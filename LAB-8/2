@@ -1,0 +1,28 @@
+Use company;
+SELECT 
+    i.invoice_id AS `Invoice ID`,
+    CONCAT(c.first_name, ' ', c.last_name) AS `Customer`,
+    p.product_name AS `Product`,
+    o.quantity AS `Quantity`,
+    ROUND(p.price, 2) AS `Price`,
+    ROUND(o.quantity * p.price, 2) AS `Amount`
+FROM invoice i
+JOIN customer c using(customer_id)
+JOIN orders o using(invoice_id)
+JOIN product p using(product_id)
+WHERE i.invoice_id = 20261216120000
+
+UNION ALL
+
+SELECT 
+    i.invoice_id,
+    'TOTAL',
+    NULL,
+    NULL,
+    NULL,
+    ROUND(SUM(o.quantity * p.price), 2)
+FROM invoice i
+JOIN orders o using(invoice_id)
+JOIN product p using(product_id)
+WHERE i.invoice_id = 20261216120000
+GROUP BY i.invoice_id;
