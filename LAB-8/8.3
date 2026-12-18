@@ -1,0 +1,11 @@
+use company;
+INSERT INTO employee
+    (employee_id, user_name, first_name, last_name, position, employment_date, department_id, manager_id, rate, bonus)
+SELECT 53, 'ViktorTkachuk', 'Viktor', 'Tkachuk', position, employment_date, department_id, manager_id, rate, bonus
+FROM employee
+WHERE employee_id = 52;
+ 
+SELECT employee_id, last_name, position, employment_date,
+       department_id, manager_id, rate, bonus
+FROM employee
+WHERE department_id = 7;
