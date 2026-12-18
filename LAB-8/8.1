@@ -1,0 +1,7 @@
+START TRANSACTION;
+INSERT INTO department
+    (department_id, department_name, city, street, building_no)
+VALUES
+    (7, 'Venus', 'Lviv', 'Svobody', 12);
+    
+SELECT * FROM department WHERE department_id = 7;
